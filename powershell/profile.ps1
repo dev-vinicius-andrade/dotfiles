@@ -55,6 +55,23 @@ if (Test-Command kubectl) {
 }
 function gopull([string]$Path = '.') { git -C $Path pull }
 
+# envmgr context profiles (see scripts/envmgr/). `envmgr use` only prints shell
+# code; the current shell has to evaluate it.
+if (Test-Command envmgr) {
+    function Invoke-EnvmgrCode([string[]]$Arguments) {
+        $code = envmgr @Arguments --shell powershell | Out-String
+        if ($LASTEXITCODE -eq 0 -and $code.Trim()) { Invoke-Expression $code }
+    }
+    # `ep <context>` switches this shell to a context; `ep` alone lists the profiles.
+    function ep([string]$Context) {
+        if (-not $Context) { envmgr list; return }
+        if ($Context.StartsWith('-') -or $args.Count -gt 0) { Write-Warning 'usage: ep [context]'; return }
+        Invoke-EnvmgrCode 'use', $Context
+    }
+    # `epd` puts back the values this shell had before `ep`.
+    function epd { Invoke-EnvmgrCode 'deactivate' }
+}
+
 # yazi: `y` opens yazi and cd's to wherever you quit it
 if (Test-Command yazi) {
     function y {

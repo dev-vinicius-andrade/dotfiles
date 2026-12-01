@@ -1,0 +1,24 @@
+# Contexts for scripts/envmgr/profiles.sh and profiles.ps1.
+#
+# Copy this file to ~/.envmgr-contexts and edit the copy. Keep the copy out of
+# git: this repository is public.
+#
+# One context per line, four fields separated by "|":
+#
+#   name|gcloud-config|credentials-path|kubeconfig-path
+#
+#   name              the envmgr profile, used as "ep <name>"
+#   gcloud-config     a configuration from "gcloud config configurations list"
+#   credentials-path  value for GOOGLE_APPLICATION_CREDENTIALS
+#   kubeconfig-path   value for KUBECONFIG, one file for this context only
+#
+# Paths are absolute or start with ~/. Both files must exist. A context without
+# a cluster or a GCP key still names files, so that it never falls back to
+# another context's values.
+#
+# Keep kubeconfig files in ~/.kube/contexts/. The zsh default KUBECONFIG already
+# joins everything in ~/.kube/configs/.
+#
+# Uncomment and rename:
+# work|work|~/.gcp/work/credentials.json|~/.kube/contexts/work.yaml
+# personal|personal|~/.gcp/personal/credentials.json|~/.kube/contexts/personal.yaml

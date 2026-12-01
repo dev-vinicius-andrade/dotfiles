@@ -1,0 +1,383 @@
+# Packages I use across my machines, for envmgr (https://github.com/andradev-io/environment-manager).
+# envmgr only installs what is missing. It never removes or upgrades, and shows every command first.
+#
+#   envmgr packages check
+#   envmgr packages plan    --group base --group dev
+#   envmgr packages install --group base --group dev
+#
+# envmgr finds this file here once the repository is registered: envmgr dotfiles register .
+# Groups do not include each other, so combine them per kind of machine:
+#
+#   Windows workstation   base shell dev kubernetes docker desktop fonts ai
+#   macOS workstation     base shell terminal dev kubernetes docker containers desktop fonts ai
+#   WSL (Arch)            base shell terminal dev kubernetes containers clipboard
+#   NixOS server (any)    base shell secrets-tools
+#     + docker host       docker
+#     + media server      files hardware
+#     + cluster node      cluster-node
+#     + load balancer     load-balancer
+#     + cluster manager   docker kubernetes cluster-node
+#   NixOS development     base shell terminal dev extras docker clipboard desktop gnome fonts
+#
+# On NixOS the system configuration stays the source of truth: envmgr installs into the user's
+# nix profile, and a program that is already on PATH counts as present.
+#
+# Not listed, because no package manager here provides them or they are not packages:
+# herdr, oh-my-zsh and its plugins, tmux/yazi/herdr/neovim plugins, Mason tools (neovim installs
+# them), netcoredbg, and the NVIDIA container packages (they belong in the NixOS configuration).
+version: 1
+description: my machines, grouped by what each one is used for
+prefer:
+  linux: [native, nix, brew]
+  darwin: [brew, brew-cask, nix]
+  windows: [winget, scoop, choco]
+groups:
+  # Everything the shell and editor configs in this repository expect.
+  base:
+    - git
+    - curl
+    - jq
+    - ripgrep
+    - fzf
+    - starship
+    - neovim
+    - lazygit
+
+  # Command-line tools used by the zsh and PowerShell profiles.
+  shell:
+    - wget
+    - unzip: {os: [linux, darwin]}
+    - fd
+    - bat
+    - eza
+    - zoxide
+    - direnv: {os: [linux, darwin]}
+    - yazi
+    - yq:
+        pacman: go-yq
+        brew: yq
+        winget: MikeFarah.yq
+        nix: yq-go
+        binaries: [yq]
+    # apt has atuin on Debian 13 but not on Ubuntu 24.04, so there is no apt id.
+    - atuin:
+        pacman: atuin
+        brew: atuin
+        winget: Atuinsh.Atuin
+        nix: atuin
+        binaries: [atuin]
+    - sops
+    - age
+
+  # Shells and multiplexers (unix only).
+  terminal:
+    - zsh: {os: [linux, darwin]}
+    - tmux: {os: [linux, darwin]}
+    - zellij: {os: [linux, darwin]}
+    - nushell
+
+  secrets-tools:
+    - sops
+    - age
+
+  dev:
+    - gh
+    - go
+    - node
+    - uv
+    - fnm:
+        pacman: fnm
+        brew: fnm
+        winget: Schniz.fnm
+        nix: fnm
+        binaries: [fnm]
+    - bun:
+        pacman: bun
+        brew: bun
+        winget: Oven-sh.Bun
+        nix: bun
+        binaries: [bun]
+    - python:
+        apt: python3
+        pacman: python
+        brew: python
+        winget: Python.Python.3.14
+        nix: python3
+        binaries: [python3]
+        os: [linux, darwin]
+    - python-windows:
+        winget: Python.Python.3.14
+        os: [windows]
+    - dotnet:
+        pacman: dotnet-sdk
+        brew-cask: dotnet-sdk
+        winget: Microsoft.DotNet.SDK.10
+        nix: dotnet-sdk
+        binaries: [dotnet]
+    - rustup:
+        apt: rustup
+        pacman: rustup
+        brew: rustup
+        winget: Rustlang.Rustup
+        nix: rustup
+        binaries: [rustup]
+    - make:
+        apt: make
+        pacman: make
+        brew: make
+        nix: gnumake
+        binaries: [make, gmake]
+        os: [linux, darwin]
+    - gcc:
+        apt: gcc
+        pacman: gcc
+        brew: gcc
+        nix: gcc
+        binaries: [gcc]
+        os: [linux, darwin]
+    - delta:
+        apt: git-delta
+        pacman: git-delta
+        brew: git-delta
+        winget: dandavison.delta
+        nix: delta
+        binaries: [delta]
+    - delve:
+        apt: delve
+        pacman: delve
+        brew: delve
+        nix: delve
+        binaries: [dlv]
+        os: [linux, darwin]
+    - gitleaks:
+        apt: gitleaks
+        pacman: gitleaks
+        brew: gitleaks
+        winget: Gitleaks.Gitleaks
+        nix: gitleaks
+        binaries: [gitleaks]
+
+  extras:
+    - btop
+    # apt's du-dust exists on Debian 13 but not on Ubuntu 24.04, so there is no apt id.
+    - dust:
+        pacman: dust
+        brew: dust
+        winget: bootandy.dust
+        nix: dust
+        binaries: [dust]
+    - tldr:
+        apt: tealdeer
+        pacman: tealdeer
+        brew: tealdeer
+        nix: tldr
+        binaries: [tldr]
+        os: [linux, darwin]
+    - thefuck:
+        apt: thefuck
+        pacman: thefuck
+        brew: thefuck
+        nix: thefuck
+        binaries: [thefuck]
+        os: [linux, darwin]
+
+  kubernetes:
+    - helm
+    - kubectl:
+        pacman: kubectl
+        brew: kubernetes-cli
+        winget: Kubernetes.kubectl
+        nix: kubectl
+        binaries: [kubectl]
+    - k9s:
+        pacman: k9s
+        brew: k9s
+        winget: Derailed.k9s
+        nix: k9s
+        binaries: [k9s]
+    - kubectx:
+        apt: kubectx
+        pacman: kubectx
+        brew: kubectx
+        winget: ahmetb.kubectx
+        nix: kubectx
+        binaries: [kubectx]
+    # Other managers ship kubens inside the kubectx package.
+    - kubens:
+        winget: ahmetb.kubens
+        binaries: [kubens]
+        os: [windows]
+    # Arch's official repositories have no kubecolor.
+    - kubecolor:
+        apt: kubecolor
+        brew: kubecolor
+        nix: kubecolor
+        binaries: [kubecolor]
+        os: [linux, darwin]
+    - stern:
+        pacman: stern
+        brew: stern
+        winget: stern.stern
+        nix: stern
+        binaries: [stern]
+    - krew:
+        pacman: krew
+        brew: krew
+        winget: Kubernetes.krew
+        nix: krew
+        binaries: [kubectl-krew, krew]
+    - kubie:
+        pacman: kubie
+        brew: kubie
+        nix: kubie
+        binaries: [kubie]
+        os: [linux, darwin]
+    - kns:
+        nix: kns
+        binaries: [kns]
+        distro: [nixos]
+
+  # Docker engine on Linux, Docker Desktop on Windows and macOS.
+  docker:
+    - docker:
+        apt: docker.io
+        pacman: docker
+        brew-cask: docker-desktop
+        winget: Docker.DockerDesktop
+        nix: docker
+        binaries: [docker]
+
+  # What the WSL and workstation aliases use.
+  containers:
+    - podman:
+        apt: podman
+        pacman: podman
+        brew: podman
+        winget: RedHat.Podman
+        nix: podman
+        binaries: [podman]
+
+  clipboard:
+    - xclip:
+        apt: xclip
+        pacman: xclip
+        nix: xclip
+        binaries: [xclip]
+        os: [linux]
+    - wl-clipboard:
+        apt: wl-clipboard
+        pacman: wl-clipboard
+        nix: wl-clipboard
+        binaries: [wl-copy]
+        os: [linux]
+
+  desktop:
+    - wezterm:
+        pacman: wezterm
+        brew-cask: wezterm
+        winget: wez.wezterm
+        nix: wezterm
+        binaries: [wezterm]
+    # Homebrew's alacritty cask is disabled, so there is no macOS id.
+    - alacritty:
+        apt: alacritty
+        pacman: alacritty
+        winget: Alacritty.Alacritty
+        nix: alacritty
+        binaries: [alacritty]
+        os: [linux, windows]
+    # Unfree on nix: allow unfree packages before installing.
+    - google-chrome:
+        brew-cask: google-chrome
+        winget: Google.Chrome
+        nix: google-chrome
+        os: [darwin, windows]
+    - microsoft-edge:
+        brew-cask: microsoft-edge
+        winget: Microsoft.Edge
+        os: [darwin, windows]
+    - google-chrome-nixos:
+        nix: google-chrome
+        binaries: [google-chrome-stable]
+        distro: [nixos]
+    - microsoft-edge-nixos:
+        nix: microsoft-edge
+        binaries: [microsoft-edge]
+        distro: [nixos]
+
+  fonts:
+    - jetbrains-mono-nerd-font:
+        pacman: ttf-jetbrains-mono-nerd
+        brew-cask: font-jetbrains-mono-nerd-font
+        winget: DEVCOM.JetBrainsMonoNerdFont
+        nix: nerd-fonts.jetbrains-mono
+    - hack-nerd-font:
+        pacman: ttf-hack-nerd
+        brew-cask: font-hack-nerd-font
+        nix: nerd-fonts.hack
+        os: [linux, darwin]
+    - terminess-nerd-font:
+        pacman: ttf-terminus-nerd
+        brew-cask: font-terminess-ttf-nerd-font
+        nix: nerd-fonts.terminess-ttf
+        os: [linux, darwin]
+    - symbols-nerd-font:
+        pacman: ttf-nerd-fonts-symbols
+        brew-cask: font-symbols-only-nerd-font
+        nix: nerd-fonts.symbols-only
+        os: [linux, darwin]
+
+  # Claude Code. Unfree on nix.
+  ai:
+    - claude-code:
+        brew-cask: claude-code
+        winget: Anthropic.ClaudeCode
+        nix: claude-code
+        binaries: [claude]
+
+  # NixOS only: the development desktop.
+  gnome:
+    - wofi:
+        nix: wofi
+        binaries: [wofi]
+        distro: [nixos]
+    - gnome-tweaks:
+        nix: gnome-tweaks
+        binaries: [gnome-tweaks]
+        distro: [nixos]
+    - whitesur-gtk-theme:
+        nix: whitesur-gtk-theme
+        distro: [nixos]
+    - whitesur-cursors:
+        nix: whitesur-cursors
+        distro: [nixos]
+    - whitesur-icon-theme:
+        nix: whitesur-icon-theme
+        distro: [nixos]
+
+  # NixOS server roles.
+  files:
+    - yazi
+  hardware:
+    - pciutils:
+        nix: pciutils
+        binaries: [lspci]
+        distro: [nixos]
+  cluster-node:
+    - helm
+    - nfs-utils:
+        nix: nfs-utils
+        distro: [nixos]
+    - inetutils:
+        nix: inetutils
+        binaries: [telnet]
+        distro: [nixos]
+  load-balancer:
+    - nginx:
+        nix: nginx
+        binaries: [nginx]
+        distro: [nixos]
+    - inetutils:
+        nix: inetutils
+        binaries: [telnet]
+        distro: [nixos]

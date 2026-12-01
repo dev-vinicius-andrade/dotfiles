@@ -25,6 +25,42 @@ Links come from `.dotfiles.config.json` (per-OS destinations). Then:
 Layout: `zsh/os/{linux,darwin,wsl}.zsh` hold OS-specific bits, everything else in `zsh/` is shared.
 A gitleaks pre-commit hook (`.githooks/`) and CI workflow block committed secrets.
 
+## Context profiles (envmgr)
+
+One command switches a shell between contexts (cloud account, cluster). Each context is an
+[envmgr](https://github.com/andradev-io/environment-manager) profile that sets
+`CLOUDSDK_ACTIVE_CONFIG_NAME`, `GOOGLE_APPLICATION_CREDENTIALS` and `KUBECONFIG`.
+
+Once per machine:
+
+1. For each context, create a gcloud configuration, put its key file under `~/.gcp/` and its
+   kubeconfig (that context only) under `~/.kube/contexts/`. These files hold credentials:
+   keep them private and out of git.
+2. Copy `scripts/envmgr/contexts.example` to `~/.envmgr-contexts` and list your contexts.
+3. Create the profiles, checking with a dry run first:
+
+   ```shell
+   bash "$DOT_FILES_DIR/scripts/envmgr/profiles.sh" --dry-run
+   bash "$DOT_FILES_DIR/scripts/envmgr/profiles.sh"
+   ```
+
+   ```powershell
+   & "$env:DOT_FILES_DIR\scripts\envmgr\profiles.ps1" -DryRun
+   & "$env:DOT_FILES_DIR\scripts\envmgr\profiles.ps1"
+   ```
+
+Then, in zsh or PowerShell 7:
+
+- `ep` lists the profiles.
+- `ep <context>` switches this shell; the prompt shows the context.
+- `epd` puts back the values from before.
+
+Run the script again after editing the list. It never deletes a profile: use
+`envmgr profile delete <name>`. Don't give a profile a variable that is also in the sops
+secrets file, because every new zsh loads that file again. Don't run `envmgr hook --install`
+here: the shell profiles are links into this repository, so it would write a path from one
+machine into them.
+
 ## Table of contents
 
 Checkout the table of contents to navigate through the repository documentation.

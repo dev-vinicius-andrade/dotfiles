@@ -11,6 +11,7 @@ format = """
 $os\
 $username\
 $hostname\
+${env_var.ENVMGR_PROFILE}\
 $kubernetes\
 $directory\
 $git_branch\
@@ -209,6 +210,11 @@ format = 'via [$symbol($version )(🎯 $tfm )]($style)'
 [rust]
 format = 'via [$symbol($version )]($style)'
 
+# the envmgr context of this shell (set by `ep`, see scripts/envmgr/)
+[env_var.ENVMGR_PROFILE]
+format = 'env [$env_value]($style) '
+style = 'bold yellow'
+
 [gcloud]
 format = 'on [$symbol$account(@$domain)(\($project\))]($style) '
 # only when a non-default config is active (switch_gcp_credentials sets one)
@@ -232,5 +238,5 @@ symbol = ' '
 format = '\([$state( $progress_current/$progress_total)]($style)\) '
 
 [profiles]
-header = "$os$username$hostname$kubernetes$directory$git_branch$git_state$git_status$docker_context$helm$nodejs$golang$dotnet$python$rust$gcloud$direnv$jobs$cmd_duration$fill$status$memory_usage$time"
+header = "$os$username$hostname${env_var.ENVMGR_PROFILE}$kubernetes$directory$git_branch$git_state$git_status$docker_context$helm$nodejs$golang$dotnet$python$rust$gcloud$direnv$jobs$cmd_duration$fill$status$memory_usage$time"
 input = "$character"
