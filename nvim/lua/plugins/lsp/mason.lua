@@ -1,5 +1,10 @@
 local mandatory_languages = {
-    lua = "lua_ls"
+    lua = "lua_ls",
+    vue = "vue_ls",
+    graphql = "graphql",
+    emmet = "emmet_ls",
+    cs = "omnisharp",
+    typescript = "ts_ls",
 }
 local function read_json_file(file_path)
     local file = io.open(file_path, "r")
