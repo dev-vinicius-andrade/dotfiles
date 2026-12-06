@@ -5,3 +5,6 @@
 OVIS_LAN_HTTPS_PORT=7318
 # No OVIS_LAN_HTTPS_HOST: each machine binds its own private IPv4 addresses (agents 10.10.10.10,
 # agents-ghost-cli 10.10.10.15, ...), so this file stays the same on every machine.
+# Self-hosted relay (helms: home-lab/main/ai/ovis-relay.yaml), LAN + Tailscale/WireGuard only,
+# instead of relay.ovis.sh. Devices pair with each PC by QR; no Ovis account needed.
+OVIS_RELAY_URL=wss://relay.ai.homel4b.dev
