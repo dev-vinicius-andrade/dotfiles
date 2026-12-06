@@ -61,6 +61,7 @@ esac
 _dot_source "$DOT_FILES_DIR/zsh/environment-variables.zsh"
 _dot_source "$DOT_FILES_DIR/zsh/secrets.zsh"   # sops-encrypted, committed
 _dot_source "$SECRET_ENV_FILE"                 # legacy plaintext, gitignored
+_dot_source "$DOT_FILES_DIR/zsh/autoenv.zsh"   # re-load both on change, every prompt
 _dot_source "$DOT_FILES_DIR/zsh/aliases.zsh"
 _dot_source "$DOT_FILES_DIR/zsh/functions.zsh"
 _dot_source "$DOT_FILES_DIR/zsh/keybinds.zsh"
@@ -94,6 +95,9 @@ _dot_source "$DOT_FILES_DIR/zsh/prompt.zsh"
 
 # atuin last so its Ctrl-R binding wins
 if (( $+commands[atuin] )); then
+  # herdr detects agents via its pty's foreground process; atuin's pty-proxy
+  # adds a nested pty and hides claude/codex from herdr (breaks Ovis Chat).
+  [[ -n ${HERDR_PANE_ID-} ]] && __atuin_pty_proxy_owns_tty=-1
   eval "$(atuin init zsh --disable-up-arrow)"
 fi
 
