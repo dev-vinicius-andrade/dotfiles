@@ -16,7 +16,7 @@ configs safely, install plugins, and expose zsh functions to Claude.
 
 This skill covers every config file in the repository root and these directories:
 
-- `zsh/` — `.zshrc`, `.zshenv`, aliases, functions, keybinds, OS-specific modules
+- `zsh/` — `.zshrc`, `.zshenv`, aliases, functions, keybinds, OS-specific modules, autoenv (live env reload)
 - `nvim/` — Neovim config, LSP servers, plugins (Telescope, Comment.nvim, Mason)
 - `starship/` — prompt configuration (`starship.toml`)
 - `yazi/` — file manager config, plugins, flavors
@@ -94,6 +94,22 @@ to Claude's Bash tool (non-interactive). To make a function callable:
   in `.zshenv`. Don't hardcode paths.
 - `secrets/*.env` (plaintext) is gitignored. Only `secrets/*.sops.env` is tracked.
 
+## Live env reload (autoenv)
+
+`zsh/autoenv.zsh` (sourced from `.zshrc` right after the secrets modules) re-loads
+env files in every open zsh without re-sourcing `.zshrc`:
+
+- A precmd hook stats each tracked file with `zstat +mtime` on every prompt and
+  re-sources it only when the mtime changed (~0.1ms idle cost).
+- Tracked files: `$SOPS_SECRETS_FILE` (`secrets/env.sops.env`, reloaded via
+  `load_sops_secrets` and its tmpfs plaintext cache) and `$SECRET_ENV_FILE`
+  (legacy plaintext).
+- After editing secrets with `secrets_edit`, all open terminals pick the new
+  values up on their next prompt and print `autoenv: reloaded env.sops.env`.
+- Per-shell opt-out: `DOTFILES_NO_AUTOENV=1`.
+- To track another env file, add a `_autoenv_check_file`/source block in
+  `_autoenv_reload` following the existing `$SECRET_ENV_FILE` pattern.
+
 ## Common problems and fixes
 
 | Symptom | Likely cause | Fix |
@@ -104,3 +120,4 @@ to Claude's Bash tool (non-interactive). To make a function callable:
 | Telescope live grep empty | Wrong cwd or ripgrep missing | `:pwd` to verify; `which rg` to check binary |
 | Aliases not working | Guard clause failed (tool not installed) | Install the tool or remove the guard if always present |
 | Secrets not loading | sops/age key missing or wrong path | Check `$SOPS_AGE_KEY_FILE`; verify `sops decrypt secrets/env.sops.env` works |
+| Changed secrets not picked up in another terminal | autoenv hook disabled or file not tracked | Check `precmd_functions` contains `_autoenv_reload`; see Live env reload section |
