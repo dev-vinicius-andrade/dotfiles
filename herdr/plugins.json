@@ -328,8 +328,8 @@
     "version": "0.1.0",
     "min_herdr_version": "0.8.2",
     "description": "Watch the focused agent's session as a live flow graph.",
-    "manifest_path": "/root/dotfiles/herdr/plugins/github-installations/furkankly.zoetrope-452e176858b2/1151019-0/checkout/herdr-plugin/herdr-plugin.toml",
-    "plugin_root": "/root/dotfiles/herdr/plugins/github-installations/furkankly.zoetrope-452e176858b2/1151019-0/checkout/herdr-plugin",
+    "manifest_path": "/root/dotfiles/herdr/plugins/github-installations/furkankly.zoetrope-452e176858b2/470633-0/checkout/herdr-plugin/herdr-plugin.toml",
+    "plugin_root": "/root/dotfiles/herdr/plugins/github-installations/furkankly.zoetrope-452e176858b2/470633-0/checkout/herdr-plugin",
     "enabled": true,
     "platforms": [
       "macos",
@@ -432,8 +432,8 @@
       "repo": "zoetrope",
       "subdir": "herdr-plugin",
       "resolved_commit": "b1f31dd26bd4e9e513885e39edb78d0850a5d1fe",
-      "managed_path": "/root/.config/herdr/plugins/github-installations/furkankly.zoetrope-452e176858b2/1151019-0/checkout",
-      "installed_unix_ms": 1794230909628
+      "managed_path": "/root/.config/herdr/plugins/github-installations/furkankly.zoetrope-452e176858b2/470633-0/checkout",
+      "installed_unix_ms": 1795305695065
     }
   },
   {
