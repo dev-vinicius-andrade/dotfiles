@@ -5,13 +5,14 @@ stty -ixon 2>/dev/null
 
 # --- herdr: start it first, before any other init ----------------------------
 # Guarded against nested sessions, Zellij, and editor terminals (VS Code needs a
-# plain shell). Leaving herdr closes this outer shell; if herdr fails to start,
-# you fall through to a normal shell.
+# plain shell). Detaching (prefix+q) or quitting herdr returns to this shell so
+# commands can run outside the session — the SSH connection stays open; type
+# `exit` here to close it. If herdr fails to start, you fall through to a shell.
 if [[ -t 1 && $- == *i* && -z "$ZELLIJ" && -z "$HERDR_ACTIVE" \
       && "$TERM_PROGRAM" != "vscode" && -z "$VSCODE_INJECTION" && -z "$DOTFILES_NO_HERDR" ]] \
    && (( $+commands[herdr] )); then
   export HERDR_ACTIVE=1
-  herdr && exit
+  herdr
 fi
 
 _dot_log() { [[ -n "$DOTFILES_VERBOSE" ]] && print -r -- "$@"; return 0 }
