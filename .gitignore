@@ -23,12 +23,15 @@ herdr/*.log
 herdr/*.sock
 herdr/session.json
 herdr/session-snapshots/
+herdr/sessions/
 
 # yazi runtime state
 yazi/plugins/
 yazi/flavors/
 # herdr plugins: source checkouts + build output with machine-specific paths.
-# Reinstall with `herdr plugin install ...` (see README).
-herdr/plugins/
+# Reinstall with `herdr plugin install ...` (see README). User config under
+# herdr/plugins/config/ stays tracked.
+herdr/plugins/*
+!herdr/plugins/config
 herdr/plugins.json
 herdr/.plugins.lock
