@@ -29,8 +29,8 @@
     { "src": "nushell", "dest": "~/AppData/Roaming/nushell", "os": ["windows"] },
 
     // unix-only tools
-    { "src": "herdr", "dest": "~/.config/herdr", "os": ["linux", "darwin"] },
-    { "src": "zellij", "dest": "~/.config/zellij", "os": ["linux", "darwin"] }
+    { "src": "herdr", "dest": "~/.config/herdr", "os": ["linux", "darwin"], "requires": ["herdr"] },
+    { "src": "zellij", "dest": "~/.config/zellij", "os": ["linux", "darwin"], "requires": ["zellij"] }
   ],
   "preRequisites": [],
   "os": {
