@@ -72,8 +72,6 @@ groups:
   # Shells and multiplexers (unix only).
   terminal:
     - zsh: {os: [linux, darwin]}
-    - tmux: {os: [linux, darwin]}
-    - zellij: {os: [linux, darwin]}
     - nushell
 
   secrets-tools:
