@@ -79,6 +79,7 @@ create_microsoft_symbolic_link
 (( $+commands[fnm] ))    && eval "$(fnm env --use-on-cd --shell zsh)"   # only switches in dirs with .nvmrc/.node-version
 (( $+commands[ng] ))     && source <(ng completion script 2>/dev/null)
 [[ -s "$HOME/.bun/_bun" ]] && source "$HOME/.bun/_bun"   # bun completions
+[[ -r "$HOME/.envmgr-completion" ]] && source "$HOME/.envmgr-completion"   # envmgr completion --output ~/.envmgr-completion
 
 # yazi: `y` opens yazi and cd's to wherever you quit it
 if (( $+commands[yazi] )); then
