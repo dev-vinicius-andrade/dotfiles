@@ -1,0 +1,26 @@
+# Base keybinds: only letters, arrows and ctrl/alt/shift, so they work on any
+# keyboard layout. Everything is prefix-first; the direct ctrl+alt chords are
+# optional extras (they need a terminal that reports modifiers, e.g. WezTerm
+# with enable_kitty_keyboard). Pressing the prefix twice sends it to the pane.
+[keys]
+prefix = "ctrl+g"
+goto = "prefix+g"
+toggle_sidebar = "prefix+-"
+new_workspace = "prefix+shift+n"
+navigate_workspace_down = "j"
+
+# tabs
+new_tab = ["prefix+c", "ctrl+alt+t"]
+rename_tab = ["prefix+shift+t", "ctrl+alt+r"]
+rename_workspace = ["prefix+shift+w", "ctrl+alt+shift+r"]
+
+# splits: v = side by side, h = stacked
+split_vertical = "prefix+v"
+split_horizontal = "prefix+h"
+
+# pane focus: ctrl+h/j/k/l is handled by the herdr-nvim-nav plugin part; the
+# prefix variants use the arrows so prefix+h stays free for the split above.
+focus_pane_left = "prefix+left"
+focus_pane_down = "prefix+down"
+focus_pane_up = "prefix+up"
+focus_pane_right = "prefix+right"

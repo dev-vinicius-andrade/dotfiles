@@ -1,0 +1,6 @@
+# requires-plugin: andradev-io.herdr-fzf
+[[keys.command]]
+key = "prefix+shift+f"
+type = "plugin_action"
+command = "andradev-io.herdr-fzf.open"
+description = "herdr-fzf: open picker"

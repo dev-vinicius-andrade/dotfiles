@@ -1,0 +1,8 @@
+# linux, wsl and darwin: floating scratch terminal
+[[keys.command]]
+key = "prefix+f"
+type = "popup"
+command = "exec \"${SHELL:-sh}\""
+description = "floating terminal"
+width = "80%"
+height = "80%"
