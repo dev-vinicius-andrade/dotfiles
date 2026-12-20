@@ -37,3 +37,7 @@ herdr/plugins/*
 !herdr/plugins/config
 herdr/plugins.json
 herdr/.plugins.lock
+
+# wezterm: terminals added or defaulted from the launcher (per machine)
+wezterm/terminals.user.json
+wezterm/.font-install-attempt
