@@ -11,7 +11,7 @@ download_and_install_fonts() {
     mkdir -p ~/.fonts
     echo "[-] Downloading fonts: [-]"
     declare -a fonts_zips_uris=(
-        "https://github.com/ryanoasis/nerd-fonts/releases/download/v2.1.0/JetBrainsMono.zip"
+        "https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/JetBrainsMono.zip"
         "https://github.com/ryanoasis/nerd-fonts/releases/download/v2.1.0/Terminus.zip"
         "https://github.com/ryanoasis/nerd-fonts/releases/download/v2.1.0/Ubuntu.zip"
         "https://github.com/ryanoasis/nerd-fonts/releases/download/v2.1.0/UbuntuMono.zip"
