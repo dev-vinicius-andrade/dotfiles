@@ -1,0 +1,12 @@
+# requires-plugin: dev-vinicius-andrade.herdr-allow-once
+[[keys.command]]
+key = "prefix+a"
+type = "plugin_action"
+command = "dev-vinicius-andrade.herdr-allow-once.toggle"
+description = "toggle herdr-allow-once"
+
+[[keys.command]]
+key = "prefix+e"
+type = "shell"
+command = "herdr plugin pane open --plugin dev-vinicius-andrade.herdr-allow-once --entrypoint config"
+description = "edit herdr-allow-once rules"

@@ -1,0 +1,8 @@
+# windows: floating scratch terminal (custom commands run through cmd.exe /d /c)
+[[keys.command]]
+key = "prefix+f"
+type = "popup"
+command = "powershell.exe -NoLogo"
+description = "floating terminal"
+width = "80%"
+height = "80%"
